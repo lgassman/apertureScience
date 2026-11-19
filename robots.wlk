@@ -101,6 +101,10 @@ class Robot {
     historial.add(camara)
   }
 
+  method supero(camara) {
+    return historial.contains(camara)  
+  }
+
   method nucleoMasHabil() = nucleos.max({nucleo => nucleo.capacidadDeResolver()})
 
   method historialDeSuperacion() = historial
@@ -114,7 +118,7 @@ class Empresa {
   method nucleosMasHabiles() = robots.map({robot => robot.nucleoMasHabil()}).asSet()
 
   method cantidadDeRobotsQueSuperaron(camara) =
-    robots.filter({robot => robot.camarasSuperadas().contains(camara)}).size()
+    robots.count({robot => robot.supero(camara)})
 
   method esImposible(camara) = not robots.any({robot => robot.puedeSuperar(camara)})
 }
